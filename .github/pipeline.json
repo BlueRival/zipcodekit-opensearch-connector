@@ -1,0 +1,68 @@
+{
+  "version": "package.json",
+  "setup": "npm ci --ignore-scripts",
+  "check": [
+    "npm run format:check",
+    "npm run lint",
+    "npm run typecheck",
+    "npm run typecheck:package"
+  ],
+  "test": {
+    "run": "npm test",
+    "on": [
+      {
+        "node": "26",
+        "run": "npm test && npm pack --dry-run --json > coverage/pack.json && node .github/scripts/metrics.mts check"
+      },
+      {
+        "node": "22.14.0"
+      },
+      {
+        "node": "22"
+      },
+      {
+        "node": "24.3.0"
+      },
+      {
+        "node": "24",
+        "run": "ZIPCODEKIT_TEST_IMAGE=opensearchproject/opensearch:2.19.9 npm test"
+      }
+    ]
+  },
+  "coverage": "coverage/lcov.info",
+  "build": {
+    "run": "npm pack",
+    "files": "zipcodekit-opensearch-*.tgz"
+  },
+  "real": [
+    {
+      "name": "Real run",
+      "run": "sh test/real/install-package.sh zipcodekit-opensearch-*.tgz && node .real/run.mjs",
+      "on": [
+        {
+          "node": "22.0.0"
+        },
+        {
+          "node": "22"
+        },
+        {
+          "node": "24.0.0"
+        },
+        {
+          "node": "24"
+        },
+        {
+          "node": "26.0.0"
+        },
+        {
+          "node": "26"
+        }
+      ]
+    }
+  ],
+  "publish": ["npm", "github-release"],
+  "codeql": ["javascript-typescript"],
+  "outside": ["sonarcloud", "socket"],
+  "testTimeMinutes": 6,
+  "releaseTimeMinutes": 6
+}
