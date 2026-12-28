@@ -10,7 +10,7 @@
 
 **Zipcode Kit loads US ZIP codes into OpenSearch 3 or any 2.x release from 2.19 onward. Your app can search the old data until the new data is ready.**
 
-[Documentation](https://bluerival.com/oss/zipcodekit/opensearch) &middot; [Change log](https://github.com/BlueRival/zipcodekit-opensearch-connector/blob/main/CHANGELOG.md)
+[Documentation](https://bluerival.com/oss/zipcodekit/databases#opensearch) &middot; [Change log](https://github.com/BlueRival/zipcodekit-opensearch-connector/blob/main/CHANGELOG.md)
 
 If your app has a ZIP code, it can look up the longitude and latitude in OpenSearch. If you start with a
 longitude and latitude, you can find the ZIP codes nearby, nearest first.
